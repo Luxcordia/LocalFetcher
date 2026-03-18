@@ -11,6 +11,13 @@ from unittest.mock import MagicMock
 
 import pytest
 
+import os
+if os.environ.get("ENABLE_GUI_TESTS") != "1":
+    pytest.skip(
+        "GUI tests skipped in CI (set ENABLE_GUI_TESTS=1 to enable, requires display)",
+        allow_module_level=True,
+    )
+
 # Skip entire module if display is unavailable (CI headless)
 ctk = pytest.importorskip("customtkinter")
 

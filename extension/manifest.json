@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "LocalFetcher Extension",
+  "version": "1.0",
+  "description": "Send URLs to LocalFetcher for download",
+  "permissions": ["activeTab"],
+  "host_permissions": [
+    "http://127.0.0.1:8081/*",
+    "http://localhost:8081/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

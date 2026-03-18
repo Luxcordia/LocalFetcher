@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=320">
+  <title>LocalFetcher</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 340px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #1a1a2e;
+      color: #e0e0e0;
+      padding: 16px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #2a2a4a;
+    }
+
+    .header h1 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #4fc3f7;
+    }
+
+    .header .version {
+      font-size: 11px;
+      color: #666;
+      margin-left: auto;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #9e9e9e;
+      margin-bottom: 4px;
+    }
+
+    .url-display {
+      width: 100%;
+      padding: 8px 10px;
+      background: #16213e;
+      border: 1px solid #2a2a4a;
+      border-radius: 6px;
+      color: #e0e0e0;
+      font-size: 12px;
+      word-break: break-all;
+      max-height: 48px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      background: #16213e;
+      border: 1px solid #2a2a4a;
+      border-radius: 6px;
+      color: #e0e0e0;
+      font-size: 13px;
+      margin-bottom: 16px;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239e9e9e' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: #4fc3f7;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #4fc3f7;
+      color: #1a1a2e;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #81d4fa;
+    }
+
+    button:active {
+      background: #29b6f6;
+    }
+
+    button:disabled {
+      background: #2a2a4a;
+      color: #666;
+      cursor: not-allowed;
+    }
+
+    .status {
+      margin-top: 12px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      display: none;
+    }
+
+    .status.success {
+      display: block;
+      background: #1b3a2a;
+      border: 1px solid #2e7d32;
+      color: #81c784;
+    }
+
+    .status.error {
+      display: block;
+      background: #3a1b1b;
+      border: 1px solid #c62828;
+      color: #ef9a9a;
+    }
+
+    .status.info {
+      display: block;
+      background: #1b2a3a;
+      border: 1px solid #1565c0;
+      color: #90caf9;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>LocalFetcher</h1>
+    <span class="version">v1.0</span>
+  </div>
+
+  <label for="url">Current URL</label>
+  <div class="url-display" id="url-display">Loading...</div>
+
+  <label for="format">Format</label>
+  <select id="format">
+    <option value="Best MP4">Best MP4</option>
+    <option value="MP3 Audio">MP3 Audio</option>
+    <option value="WAV Audio">WAV Audio</option>
+    <option value="Video Only">Video Only</option>
+    <option value="Forensic Raw">Forensic Raw</option>
+  </select>
+
+  <button id="send-btn">Send to LocalFetcher</button>
+
+  <div class="status" id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

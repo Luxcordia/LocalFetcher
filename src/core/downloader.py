@@ -84,12 +84,19 @@ def validate_url(url: str) -> bool:
 
 
 def secure_output_path(base_dir: Path, filename: str) -> Path:
-    """Resolve path safely to prevent directory traversal attacks."""
-    base = base_dir.resolve()
-    output = (base / filename).resolve()
-    if not str(output).startswith(str(base)):
-        raise ValueError("Path traversal attempt detected")
-    return output
+    """
+    Safely resolve an output path within base_dir.
+    Prevents directory traversal on both POSIX and Windows.
+    Raises ValueError if traversal is detected.
+    """
+    normalized = filename.replace("\\", "/")
+    if ".." in normalized.split("/"):
+        raise ValueError("Path traversal detected in filename")
+    resolved_base = base_dir.resolve()
+    resolved_output = (base_dir / filename).resolve()
+    if not str(resolved_output).startswith(str(resolved_base)):
+        raise ValueError("Path traversal attempt: output path escapes base directory")
+    return resolved_output
 
 
 class YtDlpWrapper:

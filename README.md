@@ -25,7 +25,7 @@ A secure, professional-grade local video extraction desktop application with a b
 ### Setup
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/LocalFetcher.git
+git clone https://github.com/Luxcordia/LocalFetcher.git
 cd LocalFetcher
 
 python -m venv venv

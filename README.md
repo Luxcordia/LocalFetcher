@@ -109,6 +109,8 @@ extension/
 
 ## Security
 
+To report a vulnerability, see [SECURITY.md](SECURITY.md). Please do not open a public issue for it.
+
 - **No shell execution** — Exclusively uses the `yt_dlp.YoutubeDL()` Python API. No `subprocess`, `os.system`, or `Popen` anywhere in the codebase.
 - **Strict URL validation** — Multi-layer defense: `urlparse()` structural checks, http/https scheme whitelist, private/loopback IP blocking via `ipaddress` module, shell metacharacter rejection (raw and URL-encoded).
 - **Path traversal prevention** — Output paths validated via `Path.resolve()` with base-directory prefix check. Blocks POSIX and Windows traversal attempts.

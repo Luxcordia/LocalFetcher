@@ -1,0 +1,2 @@
+# Python 3.10 is the oldest version CI tests, so keep fixes compatible with it.
+target-version = "py310"

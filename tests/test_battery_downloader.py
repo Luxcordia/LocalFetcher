@@ -6,13 +6,13 @@ path traversal, download-never-raises contract, forbidden import scan.
 
 import inspect
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
 from unittest.mock import MagicMock
 
 import pytest
 
 from src.core import downloader as downloader_module
-from src.core.downloader import YtDlpWrapper, validate_url, secure_output_path
+from src.core.downloader import YtDlpWrapper, secure_output_path, validate_url
 
 
 @pytest.fixture
@@ -20,7 +20,7 @@ def dl() -> YtDlpWrapper:
     return YtDlpWrapper()
 
 
-STANDARD_PRESET: Dict[str, Any] = {
+STANDARD_PRESET: dict[str, Any] = {
     "format": "bestvideo+bestaudio/best",
     "postprocessors": [],
     "merge_format": "mp4",

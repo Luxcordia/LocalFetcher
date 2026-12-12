@@ -3,11 +3,13 @@ Unit tests for core downloader module.
 Uses mocking to avoid actual downloads.
 """
 
-import pytest
 from pathlib import Path
-from typing import Dict, Any
-from unittest.mock import patch, MagicMock
-from src.core.downloader import YtDlpWrapper, validate_url, secure_output_path
+from typing import Any
+from unittest.mock import MagicMock, patch
+
+import pytest
+
+from src.core.downloader import YtDlpWrapper, secure_output_path, validate_url
 
 
 @pytest.fixture
@@ -122,7 +124,7 @@ def test_secure_output_path_traversal(tmp_path: Path) -> None:
 
 def test_build_ydl_opts(downloader: YtDlpWrapper, tmp_path: Path) -> None:
     """Test that ydl options are built correctly."""
-    preset: Dict[str, Any] = {
+    preset: dict[str, Any] = {
         "format": "bestvideo+bestaudio/best",
         "postprocessors": [],
         "merge_format": "mp4",
@@ -138,7 +140,7 @@ def test_build_ydl_opts(downloader: YtDlpWrapper, tmp_path: Path) -> None:
 def test_build_ydl_opts_with_callback(downloader: YtDlpWrapper, tmp_path: Path) -> None:
     """Test that progress callback is attached to options."""
     callback = MagicMock()
-    preset: Dict[str, Any] = {
+    preset: dict[str, Any] = {
         "format": "bestaudio/best",
         "postprocessors": [{"key": "FFmpegExtractAudio", "preferredcodec": "mp3"}],
         "merge_format": None,
@@ -163,7 +165,7 @@ def test_download_success(
     mock_ytdl.return_value.__enter__ = MagicMock(return_value=mock_instance)
     mock_ytdl.return_value.__exit__ = MagicMock(return_value=False)
 
-    preset: Dict[str, Any] = {
+    preset: dict[str, Any] = {
         "format": "bestvideo+bestaudio/best",
         "postprocessors": [],
         "merge_format": "mp4",
@@ -194,7 +196,7 @@ def test_download_failure_download_error(
     mock_ytdl.return_value.__enter__ = MagicMock(return_value=mock_instance)
     mock_ytdl.return_value.__exit__ = MagicMock(return_value=False)
 
-    preset: Dict[str, Any] = {
+    preset: dict[str, Any] = {
         "format": "bestvideo+bestaudio/best",
         "postprocessors": [],
         "merge_format": "mp4",
@@ -216,7 +218,7 @@ def test_download_failure_download_error(
 
 def test_download_invalid_url(downloader: YtDlpWrapper, tmp_path: Path) -> None:
     """Test download with invalid URL returns False."""
-    preset: Dict[str, Any] = {
+    preset: dict[str, Any] = {
         "format": "bestvideo+bestaudio/best",
         "postprocessors": [],
         "merge_format": "mp4",

@@ -5,8 +5,9 @@ ZERO imports from UI frameworks.
 
 import ipaddress
 import re
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable, Dict, Any, Optional
+from typing import Any
 from urllib.parse import urlparse
 
 import yt_dlp
@@ -103,7 +104,7 @@ class YtDlpWrapper:
     """Secure wrapper around yt-dlp with input validation."""
 
     def __init__(self) -> None:
-        self.base_opts: Dict[str, Any] = YDL_BASE_OPTS.copy()
+        self.base_opts: dict[str, Any] = YDL_BASE_OPTS.copy()
 
     def _validate_url(self, url: str) -> bool:
         """
@@ -115,14 +116,14 @@ class YtDlpWrapper:
     def _build_ydl_opts(
         self,
         output_dir: Path,
-        format_preset: Dict[str, Any],
-        progress_callback: Optional[Callable[[Dict[str, Any]], None]] = None,
-    ) -> Dict[str, Any]:
+        format_preset: dict[str, Any],
+        progress_callback: Callable[[dict[str, Any]], None] | None = None,
+    ) -> dict[str, Any]:
         """Merge base options with format preset and callbacks."""
         resolved_dir = output_dir.resolve()
         resolved_dir.mkdir(parents=True, exist_ok=True)
 
-        opts: Dict[str, Any] = {**self.base_opts}
+        opts: dict[str, Any] = {**self.base_opts}
 
         # Apply format
         opts["format"] = format_preset.get("format", "bestvideo+bestaudio/best")
@@ -150,8 +151,8 @@ class YtDlpWrapper:
         self,
         url: str,
         output_dir: Path,
-        format_preset: Dict[str, Any],
-        progress_callback: Optional[Callable[[Dict[str, Any]], None]] = None,
+        format_preset: dict[str, Any],
+        progress_callback: Callable[[dict[str, Any]], None] | None = None,
     ) -> bool:
         """
         Execute download with yt-dlp.
@@ -193,7 +194,7 @@ class YtDlpWrapper:
             # Never swallow these — let them propagate
             raise
 
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001  # defensive catch, reported via progress callback
             # Defensive catch for truly unexpected errors only.
             # Logged here instead of crashing the download thread.
             if progress_callback is not None:

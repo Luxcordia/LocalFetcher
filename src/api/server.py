@@ -5,7 +5,7 @@ ZERO imports from UI frameworks.
 
 import logging
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -27,7 +27,7 @@ def _api_download_worker(
     downloader: Any,
     record_id: int,
     url: str,
-    format_preset: Dict[str, Any],
+    format_preset: dict[str, Any],
     output_folder: Path,
 ) -> None:
     """Background download worker for API requests."""
@@ -47,21 +47,21 @@ def _api_download_worker(
 
     except (KeyboardInterrupt, SystemExit):
         raise
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001  # last-resort guard so a worker crash is recorded
         try:
             database.update_status(
                 record_id,
                 "failed",
                 error_message=f"Worker crash: {type(exc).__name__}",
             )
-        except Exception:
+        except Exception:  # noqa: BLE001, S110  # status update is best effort
             pass
 
 
 def create_app(
     database: Any,
     downloader: Any,
-    format_presets: Dict[str, Dict[str, Any]],
+    format_presets: dict[str, dict[str, Any]],
     output_folder: Path,
 ) -> FastAPI:
     """Application factory. Receives all dependencies via injection."""
@@ -86,7 +86,7 @@ def create_app(
         payload: DownloadRequest,
         request: Request,
         background_tasks: BackgroundTasks,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Accept a download request and process it in the background."""
         db = request.app.state.database
         dl = request.app.state.downloader
@@ -127,7 +127,7 @@ def create_app(
         return {"record_id": record_id, "status": "accepted"}
 
     @app.get("/api/v1/status/{record_id}")
-    async def status(record_id: int, request: Request) -> Dict[str, Any]:
+    async def status(record_id: int, request: Request) -> dict[str, Any]:
         """Check the status of a download by record ID."""
         db = request.app.state.database
         record = db.get_by_id(record_id)

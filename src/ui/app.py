@@ -3,11 +3,12 @@ CustomTkinter GUI application.
 ZERO imports from yt_dlp or database.
 """
 
-import customtkinter as ctk  # type: ignore[import-untyped]
-from tkinter import filedialog
-from pathlib import Path
 import threading
-from typing import Any, Dict
+from pathlib import Path
+from tkinter import filedialog
+from typing import Any
+
+import customtkinter as ctk  # type: ignore[import-untyped]
 
 
 class LocalFetcherApp(ctk.CTk):  # type: ignore[misc]
@@ -17,7 +18,7 @@ class LocalFetcherApp(ctk.CTk):  # type: ignore[misc]
         self,
         downloader: Any,
         database: Any,
-        format_presets: Dict[str, Dict[str, Any]],
+        format_presets: dict[str, dict[str, Any]],
         default_output: Path,
     ) -> None:
         super().__init__()
@@ -169,7 +170,7 @@ class LocalFetcherApp(ctk.CTk):  # type: ignore[misc]
             record_id = self.database.insert_download(
                 url=url, title="Fetching...", format=format_name
             )
-        except Exception:
+        except Exception:  # noqa: BLE001  # any DB failure must reset the UI
             with self._download_lock:
                 self._is_downloading = False
             self.download_btn.configure(state="normal", text="Download")
@@ -186,7 +187,7 @@ class LocalFetcherApp(ctk.CTk):  # type: ignore[misc]
     def _download_worker(
         self,
         url: str,
-        format_preset: Dict[str, Any],
+        format_preset: dict[str, Any],
         record_id: int,
     ) -> None:
         """Background download worker. Runs in separate thread."""
@@ -205,7 +206,7 @@ class LocalFetcherApp(ctk.CTk):  # type: ignore[misc]
                         status="completed",
                         file_path=str(self.output_folder),
                     )
-                except Exception:
+                except Exception:  # noqa: BLE001, S110  # DB update failure is non-fatal
                     pass  # DB update failure is non-fatal
                 self.after(0, self._on_download_complete, True, "")
             else:
@@ -215,13 +216,13 @@ class LocalFetcherApp(ctk.CTk):  # type: ignore[misc]
                         status="failed",
                         error_message="Download failed",
                     )
-                except Exception:
+                except Exception:  # noqa: BLE001, S110  # DB update failure is non-fatal
                     pass  # DB update failure is non-fatal
                 self.after(0, self._on_download_complete, False, "Download failed")
 
         except (KeyboardInterrupt, SystemExit):
             raise
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001  # crash protection: UI must always reset
             # Crash protection: ensure UI is always reset
             try:
                 self.database.update_status(
@@ -229,7 +230,7 @@ class LocalFetcherApp(ctk.CTk):  # type: ignore[misc]
                     status="failed",
                     error_message=f"Thread crash: {type(exc).__name__}",
                 )
-            except Exception:
+            except Exception:  # noqa: BLE001, S110  # status update is best effort
                 pass
             self.after(
                 0,
@@ -238,11 +239,11 @@ class LocalFetcherApp(ctk.CTk):  # type: ignore[misc]
                 f"Unexpected error: {type(exc).__name__}",
             )
 
-    def _progress_callback(self, status: Dict[str, Any]) -> None:
+    def _progress_callback(self, status: dict[str, Any]) -> None:
         """Thread-safe progress callback from download worker."""
         self.after(0, self._update_progress, status)
 
-    def _update_progress(self, status: Dict[str, Any]) -> None:
+    def _update_progress(self, status: dict[str, Any]) -> None:
         """Update UI with progress info. Must run on main thread."""
         dl_status = status.get("status", "")
 

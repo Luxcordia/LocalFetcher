@@ -15,17 +15,14 @@ _project_root = str(Path(__file__).resolve().parent.parent)
 if _project_root not in sys.path:
     sys.path.insert(0, _project_root)
 
-import logging  # noqa: E402
-import threading  # noqa: E402
+import logging
+import threading
 
-import customtkinter as ctk  # noqa: E402
-import uvicorn  # noqa: E402
+import customtkinter as ctk
+import uvicorn
 
-from src.ui.app import LocalFetcherApp  # noqa: E402
-from src.core.downloader import YtDlpWrapper  # noqa: E402
-from src.db.database import DownloadDatabase  # noqa: E402
-from src.api.server import create_app  # noqa: E402
-from src.config import (  # noqa: E402
+from src.api.server import create_app
+from src.config import (
     API_HOST,
     API_PORT,
     DB_PATH,
@@ -33,6 +30,9 @@ from src.config import (  # noqa: E402
     FORMAT_PRESETS,
     ensure_directories,
 )
+from src.core.downloader import YtDlpWrapper
+from src.db.database import DownloadDatabase
+from src.ui.app import LocalFetcherApp
 
 
 def main() -> None:

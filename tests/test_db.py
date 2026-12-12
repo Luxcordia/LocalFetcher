@@ -3,8 +3,10 @@ Unit tests for database module.
 Uses in-memory SQLite to prevent filesystem I/O during testing.
 """
 
-import pytest
 from pathlib import Path
+
+import pytest
+
 from src.db.database import DownloadDatabase, DownloadRecord
 
 

@@ -5,13 +5,13 @@ widget survival, close-during-idle.
 NOTE: These tests create real Tk windows briefly — no actual downloads.
 """
 
+import os
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
 from unittest.mock import MagicMock
 
 import pytest
 
-import os
 if os.environ.get("ENABLE_GUI_TESTS") != "1":
     pytest.skip(
         "GUI tests skipped in CI (set ENABLE_GUI_TESTS=1 to enable, requires display)",
@@ -21,7 +21,7 @@ if os.environ.get("ENABLE_GUI_TESTS") != "1":
 # Skip entire module if display is unavailable (CI headless)
 ctk = pytest.importorskip("customtkinter")
 
-from src.ui.app import LocalFetcherApp  # noqa: E402
+from src.ui.app import LocalFetcherApp
 
 
 @pytest.fixture
@@ -38,7 +38,7 @@ def mock_downloader() -> MagicMock:
 
 
 @pytest.fixture
-def presets() -> Dict[str, Dict[str, Any]]:
+def presets() -> dict[str, dict[str, Any]]:
     return {
         "Best MP4": {
             "format": "bestvideo+bestaudio/best",
@@ -53,7 +53,7 @@ def app(
     tmp_path: Path,
     mock_db: MagicMock,
     mock_downloader: MagicMock,
-    presets: Dict[str, Dict[str, Any]],
+    presets: dict[str, dict[str, Any]],
 ) -> LocalFetcherApp:
     """Create a real LocalFetcherApp window for testing."""
     ctk.set_appearance_mode("dark")
@@ -159,7 +159,7 @@ def test_window_create_destroy_cycle(
     tmp_path: Path,
     mock_db: MagicMock,
     mock_downloader: MagicMock,
-    presets: Dict[str, Dict[str, Any]],
+    presets: dict[str, dict[str, Any]],
 ) -> None:
     """Creating and destroying the app should not leak or crash."""
     for _ in range(3):

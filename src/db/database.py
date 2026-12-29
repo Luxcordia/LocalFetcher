@@ -4,9 +4,8 @@ ZERO imports from UI or Core logic.
 """
 
 import sqlite3
-from pathlib import Path
-from typing import List, Optional
 from datetime import datetime, timezone
+from pathlib import Path
 
 
 class DownloadRecord:
@@ -19,9 +18,9 @@ class DownloadRecord:
         title: str,
         format: str,
         status: str,
-        file_path: Optional[str],
+        file_path: str | None,
         timestamp: str,
-        error_message: Optional[str] = None,
+        error_message: str | None = None,
     ) -> None:
         self.id = id
         self.url = url
@@ -92,7 +91,7 @@ class DownloadDatabase:
         finally:
             conn.close()
 
-    def get_history(self, limit: int = 50) -> List[DownloadRecord]:
+    def get_history(self, limit: int = 50) -> list[DownloadRecord]:
         """Fetch recent downloads from history. Returns empty list on DB error."""
         conn = self._get_connection()
         try:
@@ -125,7 +124,7 @@ class DownloadDatabase:
         finally:
             conn.close()
 
-    def get_by_id(self, download_id: int) -> Optional[DownloadRecord]:
+    def get_by_id(self, download_id: int) -> DownloadRecord | None:
         """Fetch a single download record by ID. Returns None if not found or on DB error."""
         conn = self._get_connection()
         try:
@@ -160,8 +159,8 @@ class DownloadDatabase:
         self,
         download_id: int,
         status: str,
-        file_path: Optional[str] = None,
-        error_message: Optional[str] = None,
+        file_path: str | None = None,
+        error_message: str | None = None,
     ) -> None:
         """Update download status (downloading, completed, failed). Silently ignores DB errors."""
         conn = self._get_connection()

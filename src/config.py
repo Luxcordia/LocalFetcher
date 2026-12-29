@@ -3,7 +3,7 @@ Application configuration and constants.
 """
 
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
 
 # Application
 APP_NAME = "LocalFetcher"
@@ -33,7 +33,7 @@ def ensure_directories() -> None:
 
 
 # Format presets
-FORMAT_PRESETS: Dict[str, Dict[str, Any]] = {
+FORMAT_PRESETS: dict[str, dict[str, Any]] = {
     "Best MP4": {
         "format": "bestvideo+bestaudio/best",
         "postprocessors": [],
@@ -68,7 +68,7 @@ FORMAT_PRESETS: Dict[str, Dict[str, Any]] = {
 }
 
 # yt-dlp base options
-YDL_BASE_OPTS: Dict[str, Any] = {
+YDL_BASE_OPTS: dict[str, Any] = {
     "quiet": True,
     "no_warnings": True,
     "no_color": True,

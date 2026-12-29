@@ -116,7 +116,7 @@ def test_concurrent_inserts(tmp_path: Path) -> None:
                     title=f"{prefix} Video {i}",
                     format="MP4",
                 )
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001  # collect any error for the assertion
             errors.append(str(e))
 
     t1 = threading.Thread(target=insert_batch, args=(db1, "A"))

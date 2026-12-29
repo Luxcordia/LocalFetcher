@@ -4,7 +4,7 @@ Uses FastAPI TestClient with mocked DB/downloader — no Tk window needed.
 """
 
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
 from unittest.mock import MagicMock
 
 import pytest
@@ -28,7 +28,7 @@ def mock_downloader() -> MagicMock:
 
 
 @pytest.fixture
-def presets() -> Dict[str, Dict[str, Any]]:
+def presets() -> dict[str, dict[str, Any]]:
     return {
         "Best MP4": {
             "format": "bestvideo+bestaudio/best",
@@ -47,7 +47,7 @@ def presets() -> Dict[str, Dict[str, Any]]:
 def client(
     mock_db: MagicMock,
     mock_downloader: MagicMock,
-    presets: Dict[str, Dict[str, Any]],
+    presets: dict[str, dict[str, Any]],
     tmp_path: Path,
 ) -> TestClient:
     app = create_app(
